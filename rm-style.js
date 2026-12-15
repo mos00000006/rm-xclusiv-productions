@@ -22,3 +22,26 @@
   window.addEventListener('hashchange',schedule);document.addEventListener('visibilitychange',schedule);if(motion.addEventListener)motion.addEventListener('change',schedule);else if(motion.addListener)motion.addListener(schedule);
   hero.prepend(root);hero.append(controls);hero.classList.add('rm-slides');show(0);renderToggle();schedule();
 })();
+
+/* V6 — About Us profile. Independent of slideshow availability. */
+(()=>{
+  'use strict';
+  const about=document.querySelector('#home .section.about');
+  if(!about || about.querySelector('.rm-profile')) return;
+  about.id='about-us';
+  const card=document.createElement('article');
+  card.className='rm-profile';
+  card.setAttribute('aria-labelledby','rm-profile-name');
+  card.innerHTML=`<div class="rm-profile-photo"><img src="assets/rea-maloka.webp" alt="Portrait of Rea Maloka" width="1080" height="1079" loading="lazy" decoding="async"></div>
+    <div class="rm-profile-content"><div class="rm-profile-kicker"><span></span> MEET REA</div>
+    <h3 id="rm-profile-name">Rea <em>Maloka.</em></h3>
+    <div class="rm-profile-role">The face behind RM Xclusiv Productions</div>
+    <p>With a passion for automotive style and creative expression, Rea Maloka brings together practical vehicle solutions and personalised printing under one brand. From number plates and smash &amp; grab to Toyota Quantum 87 rims and custom printing, his focus is on helping customers find the right solution for their needs.</p>
+    <p>At RM Xclusiv Productions, every enquiry is an opportunity to bring a customer's vision to life — with attention to detail, a personal approach and a commitment to making every project Xclusiv.</p>
+    <a class="rm-profile-link" href="#contact">Get in touch <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+    <div class="rm-profile-mark" aria-hidden="true">RM<span>.</span></div>`;
+  const shell=document.createElement('div');shell.className='rm-profile-shell';shell.append(card);about.append(shell);
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const io=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){card.classList.add('rm-profile-enter');io.disconnect();}},{threshold:.12});io.observe(card);
+  }
+})();
